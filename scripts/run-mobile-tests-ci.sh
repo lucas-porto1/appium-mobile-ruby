@@ -24,6 +24,10 @@ for attempt in $(seq 1 30); do
     test_exit=0
     bundle exec cucumber --profile ci --retry 1 || test_exit=$?
 
+    if grep -Eq '"testCaseStarted":\{"attempt":([2-9]|[1-9][0-9]+)' reports/cucumber-messages.ndjson 2>/dev/null; then
+      echo "::warning title=Flaky mobile test detected::At least one scenario passed only after retry. Review the mobile-test-reports artifact."
+    fi
+
     if [[ "$test_exit" -ne 0 ]]; then
       mkdir -p reports/failure-artifacts
       adb logcat -d -v threadtime > reports/failure-artifacts/device-logcat.txt 2>&1 || true

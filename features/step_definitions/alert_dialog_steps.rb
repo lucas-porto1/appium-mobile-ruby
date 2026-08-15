@@ -17,5 +17,5 @@ When('I confirm the alert') do
 end
 
 Then('the confirmation alert should be closed') do
-  expect { driver.switch_to.alert }.to raise_error(Selenium::WebDriver::Error::NoSuchAlertError)
+  @alert_dialogs.wait_until_alert_is_closed
 end

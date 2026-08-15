@@ -12,4 +12,8 @@ class AlertDialogsScreen < BaseScreen
   def confirm_alert
     alert.accept
   end
+
+  def wait_until_alert_is_closed
+    wait.until { !alert_present? }
+  end
 end

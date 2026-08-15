@@ -10,7 +10,9 @@ module MobileWorld
 
   def stop_mobile_session
     driver&.quit
+  ensure
     @driver = nil
+    @home_screen = nil
   end
 
   def home_screen

@@ -14,7 +14,9 @@ require 'screens/controls_screen'
 require 'screens/drag_and_drop_screen'
 require 'screens/home_screen'
 
+require_relative 'failure_artifacts'
 require_relative 'mobile_world'
 
 World(MobileWorld)
+World(FailureArtifacts)
 World(RSpec::Matchers)

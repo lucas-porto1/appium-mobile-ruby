@@ -37,4 +37,11 @@ class BaseScreen
       nil
     end
   end
+
+  def alert_present?
+    driver.switch_to.alert
+    true
+  rescue Selenium::WebDriver::Error::NoSuchAlertError
+    false
+  end
 end

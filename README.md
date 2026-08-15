@@ -41,6 +41,8 @@ A reusable Android mobile test automation template built with Ruby, Appium, Cucu
 - Android Studio or Android SDK command-line tools
 - An Android emulator or connected device
 
+Node.js is used to install and run the local Appium server and UiAutomator2 driver. The test framework and scenarios remain written in Ruby.
+
 The following environment variables must be available:
 
 - `JAVA_HOME`
@@ -75,6 +77,19 @@ npm run setup:app
 ```
 
 The committed template does not contain the APK. The setup command downloads the official Appium ApiDemos release and validates its checksum before saving it locally.
+
+List the available Android Virtual Devices and start one of them:
+
+```bash
+emulator -list-avds
+emulator -avd <avd-name>
+```
+
+Confirm that Android Debug Bridge can see the emulator or connected device:
+
+```bash
+adb devices
+```
 
 ## Run the tests
 
@@ -125,6 +140,8 @@ Each normal run generates:
 
 The CI profile generates HTML and JUnit reports. When a scenario fails, the hook also saves and attaches a screenshot and the current Android page source under `reports/failure-artifacts`.
 
+Failure evidence uses unique filenames so scenarios with the same name and retried executions do not overwrite each other. If evidence capture fails, the original scenario failure is preserved.
+
 Generated reports, APKs, local environment values, and installed dependencies are intentionally ignored by Git.
 
 ## Configuration
@@ -148,4 +165,10 @@ Cucumber is not required by Appium. It is used here intentionally to provide a p
 
 ## CI behavior
 
-GitHub Actions installs Ruby, Node.js, Appium, the UiAutomator2 driver, and the demo APK. It then validates the code, starts an Android emulator, starts Appium, waits for the server to become ready, and runs the Cucumber suite. Reports are uploaded for every run; Appium logs and failure evidence are preserved when execution fails.
+GitHub Actions installs Java, Ruby, Node.js, Appium, the UiAutomator2 driver, and the demo APK. It then validates the code, starts an Android emulator, starts Appium, waits for the server to become ready, and runs the Cucumber suite. Reports are uploaded for every run; Appium logs and failure evidence are preserved when execution fails.
+
+The mobile suite can run automatically on pushes and pull requests or manually through `Run workflow` in GitHub Actions. CI retries a failing scenario once and emits a GitHub warning when a scenario passes only after retry, keeping flaky behavior visible.
+
+## Dependency maintenance
+
+Dependabot checks Ruby gems, npm packages, and GitHub Actions every six months. Runtime files such as `.ruby-version` and `.nvmrc` are reviewed manually because Dependabot does not update them.
