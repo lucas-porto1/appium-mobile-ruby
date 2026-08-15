@@ -25,6 +25,9 @@ module DriverFactory
       deviceName: environment.device_name,
       udid: environment.device_udid,
       app: environment.app_path.to_s,
+      appPackage: environment.app_package,
+      appActivity: environment.app_activity,
+      appWaitActivity: environment.app_activity,
       autoGrantPermissions: true,
       noReset: false,
       newCommandTimeout: environment.new_command_timeout

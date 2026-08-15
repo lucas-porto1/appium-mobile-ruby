@@ -1,6 +1,18 @@
-# Appium Mobile Ruby
+# Appium Mobile Ruby Reference
+
+[![Mobile Tests](https://github.com/lucas-porto1/appium-mobile-ruby/actions/workflows/mobile-tests.yml/badge.svg?branch=main)](https://github.com/lucas-porto1/appium-mobile-ruby/actions/workflows/mobile-tests.yml)
 
 A reusable Android mobile test automation template built with Ruby, Appium, Cucumber, and the Screen Object pattern. The project keeps feature files readable for QA and business collaboration while isolating selectors and mobile interactions from test scenarios.
+
+## Design principles
+
+- Keep feature files focused on behavior and business language.
+- Keep selectors and reusable interactions inside Screen Objects.
+- Keep driver lifecycle and shared hooks outside step definitions.
+- Wait for observable application state instead of using fixed sleeps.
+- Read device, application, and timeout values from `.env`.
+- Run sequentially when only one emulator is available.
+- Preserve failure evidence without hiding flaky behavior.
 
 ## What this template demonstrates
 
@@ -140,6 +152,8 @@ Each normal run generates:
 
 The CI profile generates HTML and JUnit reports. When a scenario fails, the hook also saves and attaches a screenshot and the current Android page source under `reports/failure-artifacts`.
 
+The latest report from the default branch is available at [lucas-porto1.github.io/appium-mobile-ruby](https://lucas-porto1.github.io/appium-mobile-ruby/), so it can be opened directly without downloading an artifact. GitHub Actions artifacts are retained only after failures, when raw logs and diagnostics are useful.
+
 Failure evidence uses unique filenames so scenarios with the same name and retried executions do not overwrite each other. If evidence capture fails, the original scenario failure is preserved.
 
 Generated reports, APKs, local environment values, and installed dependencies are intentionally ignored by Git.
@@ -153,11 +167,13 @@ APPIUM_SERVER_URL=http://127.0.0.1:4723
 ANDROID_DEVICE_NAME=Android Emulator
 ANDROID_UDID=emulator-5554
 APP_PATH=apps/ApiDemos-debug.apk
+ANDROID_APP_PACKAGE=io.appium.android.apis
+ANDROID_APP_ACTIVITY=io.appium.android.apis.ApiDemos
 ELEMENT_TIMEOUT_SECONDS=15
 NEW_COMMAND_TIMEOUT_SECONDS=120
 ```
 
-For a real project, replace `APP_PATH` with the application build and adapt the capabilities in `driver/driver_factory.rb` only when the target platform requires it.
+For a real project, replace the application path, package, and activity through `.env`. Adapt `driver/driver_factory.rb` only when the target platform requires additional capabilities.
 
 ## Why Cucumber is included
 
@@ -165,9 +181,11 @@ Cucumber is not required by Appium. It is used here intentionally to provide a p
 
 ## CI behavior
 
-GitHub Actions installs Java, Ruby, Node.js, Appium, the UiAutomator2 driver, and the demo APK. It then validates the code, starts an Android emulator, starts Appium, waits for the server to become ready, and runs the Cucumber suite. Reports are uploaded for every run; Appium logs and failure evidence are preserved when execution fails.
+GitHub Actions installs Java, Ruby, Node.js, Appium, the UiAutomator2 driver, and the demo APK. It then validates the code, starts an Android emulator, starts Appium, waits for the server to become ready, and runs the Cucumber suite. After pushes to `main`, it publishes the HTML report to GitHub Pages and places the direct URL in the deployment summary. Pull requests do not replace the published report; raw evidence is retained only when execution fails.
 
 The mobile suite can run automatically on pushes and pull requests or manually through `Run workflow` in GitHub Actions. CI retries a failing scenario once and emits a GitHub warning when a scenario passes only after retry, keeping flaky behavior visible.
+
+Reports can contain test data, screenshots, and technical details. Disable the Pages publishing job or use access-controlled reporting infrastructure before reusing this setup with sensitive client systems.
 
 ## Dependency maintenance
 
