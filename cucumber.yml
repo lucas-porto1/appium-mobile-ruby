@@ -10,3 +10,8 @@ ci: >
   --format html --out reports/cucumber-report.html
   --format junit --out reports/junit
   --format message --out reports/cucumber-messages.ndjson
+
+dry: >
+  --publish-quiet
+  --dry-run
+  --format progress
