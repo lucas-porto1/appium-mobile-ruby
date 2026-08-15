@@ -1,6 +1,8 @@
-# Appium Mobile Ruby Reference
+# Appium Mobile — Ruby Reference
 
-[![Mobile Tests](https://github.com/lucas-porto1/appium-mobile-ruby/actions/workflows/mobile-tests.yml/badge.svg?branch=main)](https://github.com/lucas-porto1/appium-mobile-ruby/actions/workflows/mobile-tests.yml)
+[![CI](https://github.com/lucas-porto1/appium-mobile-ruby/actions/workflows/mobile-tests.yml/badge.svg?branch=main)](https://github.com/lucas-porto1/appium-mobile-ruby/actions/workflows/mobile-tests.yml)
+
+_Part of [Lucas Porto's QA Automation Reference Collection](https://github.com/lucas-porto1): QA-first templates built for readability, reproducibility, and sustainable maintenance._
 
 A reusable Android mobile test automation template built with Ruby, Appium, Cucumber, and the Screen Object pattern. The project keeps feature files readable for QA and business collaboration while isolating selectors and mobile interactions from test scenarios.
 
