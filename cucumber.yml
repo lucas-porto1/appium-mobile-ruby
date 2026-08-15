@@ -1,0 +1,2 @@
+default: --publish-quiet --format progress --format html --out reports/cucumber-report.html --format message --out reports/cucumber-messages.ndjson
+ci: --publish-quiet --format progress --format html --out reports/cucumber-report.html --format junit --out reports/junit
