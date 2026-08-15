@@ -5,6 +5,7 @@ node_modules/
 .env
 apps/*.apk
 reports/*
+!reports/.gitkeep
 appium*.log
 .idea/
 .vscode/

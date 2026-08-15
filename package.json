@@ -10,8 +10,8 @@
     "appium:start": "appium --base-path / --log-timestamp",
     "appium:doctor": "appium driver doctor uiautomator2",
     "appium:drivers": "appium driver list --installed",
-    "test": "ruby -e \"Dir.mkdir('reports') unless Dir.exist?('reports')\" && bundle exec cucumber",
-    "test:ci": "ruby -e \"Dir.mkdir('reports') unless Dir.exist?('reports')\" && bundle exec cucumber --profile ci --retry 1",
+    "test": "bundle exec cucumber",
+    "test:ci": "bundle exec cucumber --profile ci --retry 1",
     "test:dry": "bundle exec cucumber --profile dry",
     "lint": "bundle exec rubocop",
     "check": "npm run lint && npm run test:dry"
