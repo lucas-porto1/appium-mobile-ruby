@@ -10,5 +10,5 @@ gem 'dotenv', '~> 3.2'
 gem 'rspec-expectations', '~> 3.13'
 
 group :development do
-  gem 'rubocop', '~> 1.89', require: false
+  gem 'rubocop', '~> 1.93', require: false
 end
